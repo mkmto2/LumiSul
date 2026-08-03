@@ -156,11 +156,11 @@ Each task module has its own `config.py` with key parameters:
 |-----------|-------------|
 | `CSV_FILE_PATH` / `data_dir` | Input data path |
 | `OUTPUT_DIR` | Results output directory |
-| `N_TRIALS` / `n_trials` | Optuna optimization trials (100-120) |
-| `EVAL_CV_FOLDS` / `n_folds` | Cross-validation folds (10) |
-| `TOP_N_MODELS` | Top models for ensembling (regression only) |
-| `RANDOM_STATE` | Random seed for reproducibility (42) |
-| `SHAP_SAMPLE_SIZE` | Max samples for SHAP analysis (500) |
+| `N_TRIALS` / `n_trials` | Optuna optimization trials |
+| `EVAL_CV_FOLDS` / `n_folds` | Cross-validation folds |
+| `TOP_N_MODELS` | Top models for ensembling |
+| `RANDOM_STATE` | Random seed for reproducibility |
+| `SHAP_SAMPLE_SIZE` | Max samples for SHAP analysis |
 
 ## Output
 

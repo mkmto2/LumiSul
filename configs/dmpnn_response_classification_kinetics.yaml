@@ -1,0 +1,76 @@
+# Physics-grounded fast classification ablation: D-MPNN Response Time (<= 60s vs > 60s)
+# Keeps local Multiwfn electronic graph + HOMO/LUMO pooling + ONLY 10 ground-state electrophilicity/charge features (no optical sTD-DFT columns).
+model_type: gnn
+task: classification
+data:
+  dataset_path: molecular_data/dataset_multiwfn_E_curated_stddft_v2.csv
+  target_col: Response Time
+  smiles_col: Pre-binding SMILES
+  graph_dir: molecular_data/new_multiwfn_E_curated
+  cutoffs: [60.0]
+  grouping: molecule
+  baseline_col: null
+  auto_include_qc_cols: false
+  extra_feature_cols:
+    - orca_qc_homo_ev
+    - orca_qc_lumo_ev
+    - orca_qc_gap_ev
+    - orca_qc_cdft_mu_ev
+    - orca_qc_cdft_eta_ev
+    - orca_qc_cdft_omega_ev
+    - orca_qc_dipole_debye
+    - mol_formal_charge
+    - mol_has_aroh
+    - mol_has_cooh
+  drop_invalid_smiles: true
+cv:
+  outer_folds: 10
+  inner_folds: 5
+  seed: 42
+  selection_metric: f1_macro
+  target_transform: none
+  tune_classification_threshold: true
+  remove_outliers_train_only: false
+gnn:
+  geometry_mode: invariant
+  use_radius_edges: false
+  use_3d_geometry_features: false
+  geometry_float64: true
+  use_spatial_attn_bias: false
+  use_2d_fusion: false
+  use_2d_maccs: false
+  scaler_type: standard
+  target_scaler_type: standard
+  backbones:
+    - dmpnn
+  use_local_electronic_features: true
+  use_orbital_pooling: true
+  dmpnn_search: compact
+  tuning_seeds: 1
+  n_trials: 8
+  max_epochs: 80
+  min_epochs: 12
+  inner_patience: 15
+  refit_strategy: cv_ensemble
+  val_ratio: 0.15
+  lr_scheduler: cosine
+  lr_patience: 8
+  lr_factor: 0.5
+  enable_pruning: false
+  use_virtual_node: false
+  grad_clip: 1.0
+  loss_type: cross_entropy
+  label_smoothing: 0.05
+  use_class_weights: false
+  device: cuda
+  prestage_to_gpu: true
+  num_workers: 0
+  refit_seeds: 2
+output:
+  runs_root: runs
+  run_name: dmpnn-response-cls-kinetics-molecule
+  save_plots: true
+  run_shap: false
+  save_all_base_models: false
+  ignore_warnings: true
+  log_each_trial: false

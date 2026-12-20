@@ -1,0 +1,34 @@
+{
+  "run_dir": "runs\\fp-post-emission-stddft-v2-delta-joint-20261216-152003",
+  "model_type": "fingerprint",
+  "grouping": "molecule",
+  "n_outer_folds": 10,
+  "passed": true,
+  "checks": [
+    {
+      "check": "artifacts_present",
+      "passed": true,
+      "detail": "Found config.json, evaluation.json, and oof_predictions.csv"
+    },
+    {
+      "check": "outer_train_test_disjoint",
+      "passed": true,
+      "detail": "Checked 10 outer folds for strict train/test disjointness."
+    },
+    {
+      "check": "inner_strictly_inside_outer_train",
+      "passed": true,
+      "detail": "Verified all inner validation folds partition outer_train and never overlap outer_test."
+    },
+    {
+      "check": "group_leakage_isolation",
+      "passed": true,
+      "detail": "Verified zero 'molecule (group_col=joint_mol_group)' group overlap across outer and inner splits."
+    },
+    {
+      "check": "oof_exact_single_prediction",
+      "passed": true,
+      "detail": "OOF table contains 115 unique rows matching outer test partition."
+    }
+  ]
+}

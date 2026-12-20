@@ -1,0 +1,52 @@
+# Fingerprint Regression: Pre-binding Absorption Peak (Strict 10x5 Nested CV)
+model_type: fingerprint
+task: regression
+
+data:
+  dataset_path: molecular_data/dataset_curated.csv
+  smiles_col: Pre-binding SMILES
+  target_col: Pre-binding Absorption Peak
+  grouping: molecule  # canonical SMILES grouping (prevents duplicate-molecule leakage)
+
+cv:
+  outer_folds: 10
+  inner_folds: 5
+  seed: 42
+  selection_metric: mae
+  target_transform: ev
+  remove_outliers_train_only: false
+
+fingerprint:
+  use_ecfp4: true
+  ecfp4_radius: 2
+  ecfp4_bits: 2048
+  ecfp4_counts: false
+  use_tt: true
+  tt_bits: 2048
+  tt_counts: true
+  use_maccs: true
+  use_rdkit_descriptors: false
+  models:
+    - krr_tanimoto
+    - svr_tanimoto
+    - ridge
+    - elasticnet
+    - svr
+    - rf
+    - et
+    - xgboost
+    - lightgbm
+  n_trials: 40
+  enable_ensembles: true
+  top_n_ensemble: 4
+  scale_target_for_linear: true
+  device: cuda
+
+output:
+  runs_root: runs
+  run_name: fp-absorption-reg
+  save_plots: true
+  run_shap: true
+  shap_max_samples: 500
+  ignore_warnings: true
+  log_each_trial: true

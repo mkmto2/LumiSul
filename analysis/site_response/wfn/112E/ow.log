@@ -1,0 +1,236 @@
+ Multiwfn -- A Multifunctional Wavefunction Analyzer
+ Version 2026.7.15 (release date is the same as version name)
+ Developer: Tian Lu (Beijing Kein Research Center for Natural Sciences)
+ Multiwfn official website: http://sobereva.com/multiwfn
+ Multiwfn English forum: http://sobereva.com/wfnbbs
+ Multiwfn Chinese forum: http://bbs.keinsci.com/wfn
+ ( Number of parallel threads:   4  Current date: 2026-12-15  Time: 15:15:54 )
+ 
+ Both following papers ***MUST BE CITED IN MAIN TEXT*** if Multiwfn is used:
+  Tian Lu, Feiwu Chen, J. Comput. Chem., 33, 580 (2012) DOI: 10.1002/jcc.22885
+  Tian Lu, J. Chem. Phys., 161, 082503 (2024) DOI: 10.1063/5.0216272
+ See "How to cite Multiwfn.pdf" in Multiwfn binary package for more information
+ 
+ Please wait...
+ Loading various information of the wavefunction
+ The highest angular moment basis functions is D
+ Loading basis set definition...
+ Loading orbitals...
+ Converting basis function information to GTF information...
+ Back converting basis function information from Cartesian to spherical type...
+ Generating density matrix based on SCF orbitals...
+ Generating overlap matrix...
+ 
+ Total/Alpha/Beta electrons:    168.0000     84.0000     84.0000
+ Net charge:     0.00000      Expected multiplicity:    1
+ Atoms:     39,  Basis functions:    559,  GTFs:    987
+ Total energy:   -1035.295504865506 Hartree,   Virial ratio:  2.00518380
+ This is a restricted single-determinant wavefunction
+ Orbitals from 1 to    84 are occupied
+ Title line of this file: ****
+
+ Loaded 112E.fch successfully!
+ 
+ Formula: H14 C23 O2      Total atoms:      39
+ Molecule weight:       322.35691 Da
+ Point group: C1 
+ 
+ "q": Exit program gracefully          "r": Load a new file
+                    ************ Main function menu ************
+ 0 Show molecular structure and view orbitals
+ 1 Output all properties at a point       2 Topology analysis
+ 3 Output and plot specific property in a line
+ 4 Output and plot specific property in a plane
+ 5 Output and plot specific property within a spatial region (calc. grid data)
+ 6 Check & modify wavefunction
+ 7 Population analysis and calculation of atomic charges
+ 8 Orbital composition analysis           9 Bond order analysis
+ 10 Plot total DOS, PDOS, OPDOS, local DOS, COHP and photoelectron spectrum
+ 11 Plot IR/Raman/UV-Vis/ECD/VCD/ROA/NMR spectrum
+ 12 Quantitative analysis of molecular surface
+ 13 Process grid data (No grid data is presented currently)
+ 14 Adaptive natural density partitioning (AdNDP) analysis
+ 15 Fuzzy atomic space analysis
+ 16 Charge decomposition analysis (CDA) and plot orbital interaction diagram
+ 17 Basin analysis                       18 Electron excitation analysis
+ 19 Orbital localization analysis        20 Visual study of weak interaction
+ 21 Energy decomposition analysis        22 Conceptual DFT (CDFT) analysis
+ 23 ETS-NOCV analysis                    24 (Hyper)polarizability analysis
+ 25 Electron delocalization and aromaticity analyses
+ 26 Structure and geometry related analyses
+ 100 Other functions (Part 1)            200 Other functions (Part 2)
+ 300 Other functions (Part 3)
+
+ !!! NOTE: If this module is used in your research, please NOT ONLY cite original papers of Multiwfn, BUT ALSO cite the following book chapter, which comprehensively introduced feature and implementation of this module:
+ Tian Lu, Qinxue Chen. Realization of Conceptual Density Functional Theory and Information-Theoretic Approach in Multiwfn Program. In Conceptual Density Functional Theory, WILEY-VCH GmbH: Weinheim (2022); pp 631-647 DOI: 10.1002/9783527829941.ch31
+ 
+ ---- Calculate various quantities in conceptual density functional theory ----
+ -3 Set degree of FMO degeneracy, current: Nondegenerate
+ -2 Choose the quantum chemistry program used in option 1, current: Gaussian
+ -1 Toggle calculating electrophilicity index (w_cubic) and electrophilic descri
+ ptor (epsilon) by option 2, current: No
+ 0 Return
+ 1 Generate .wfn files for N, N+1, N-1 electrons states
+ 2 Calculate various quantitative indices
+ 3 Calculate grid data of Fukui function, dual descriptor and related functions
+ 4 Set delta in orbital-weighted (OW) calculation, current: 0.1000 a.u.
+ 5 Print current orbital weights used in orbital-weighted (OW) calculation
+ 6 Calculate condensed OW Fukui function and OW dual descriptor
+ 7 Calculate grid data of OW Fukui function and OW dual descriptor
+ 8 Calculate nucleophilic and electrophilic superdelocalizabilities
+ 9 Calculate grid data of Fukui potential and dual descriptor potential
+ 10 Calculate bond dual descriptor (BDD)
+ Input delta parameter, e.g. 0.015 (in Hartree)
+ 
+ ---- Calculate various quantities in conceptual density functional theory ----
+ -3 Set degree of FMO degeneracy, current: Nondegenerate
+ -2 Choose the quantum chemistry program used in option 1, current: Gaussian
+ -1 Toggle calculating electrophilicity index (w_cubic) and electrophilic descri
+ ptor (epsilon) by option 2, current: No
+ 0 Return
+ 1 Generate .wfn files for N, N+1, N-1 electrons states
+ 2 Calculate various quantitative indices
+ 3 Calculate grid data of Fukui function, dual descriptor and related functions
+ 4 Set delta in orbital-weighted (OW) calculation, current: 0.1000 a.u.
+ 5 Print current orbital weights used in orbital-weighted (OW) calculation
+ 6 Calculate condensed OW Fukui function and OW dual descriptor
+ 7 Calculate grid data of OW Fukui function and OW dual descriptor
+ 8 Calculate nucleophilic and electrophilic superdelocalizabilities
+ 9 Calculate grid data of Fukui potential and dual descriptor potential
+ 10 Calculate bond dual descriptor (BDD)
+ HOMO energy:   -0.278411 a.u.      -7.576 eV
+ LUMO energy:   -0.035384 a.u.      -0.963 eV
+ Chemical potential:   -0.156897 a.u.      -4.269 eV
+ Delta parameter:       0.100000 a.u.       2.721 eV
+ The "E_diff" in below output denotes difference between orbital energy with respect to chemical potential
+ 
+ 10 Highest weights in orbital-weighted f+
+ Orbital    85 (LUMO  )   Weight:  55.55 %   E_diff:     3.307 eV
+ Orbital    86 (LUMO+1)   Weight:  22.81 %   E_diff:     4.186 eV
+ Orbital    87 (LUMO+2)   Weight:  12.15 %   E_diff:     4.710 eV
+ Orbital    88 (LUMO+3)   Weight:   4.77 %   E_diff:     5.396 eV
+ Orbital    89 (LUMO+4)   Weight:   3.35 %   E_diff:     5.634 eV
+ Orbital    90 (LUMO+5)   Weight:   0.72 %   E_diff:     6.562 eV
+ Orbital    91 (LUMO+6)   Weight:   0.28 %   E_diff:     7.072 eV
+ Orbital    92 (LUMO+7)   Weight:   0.12 %   E_diff:     7.505 eV
+ Orbital    93 (LUMO+8)   Weight:   0.06 %   E_diff:     7.812 eV
+ Total weight of above listed orbitals:  99.82 %
+ 
+ 10 Highest weights in orbital-weighted f-
+ Orbital    84 (HOMO  )   Weight:  44.42 %   E_diff:    -3.307 eV
+ Orbital    83 (HOMO-1)   Weight:  24.73 %   E_diff:    -3.908 eV
+ Orbital    82 (HOMO-2)   Weight:  15.23 %   E_diff:    -4.342 eV
+ Orbital    81 (HOMO-3)   Weight:   5.64 %   E_diff:    -5.120 eV
+ Orbital    80 (HOMO-4)   Weight:   4.21 %   E_diff:    -5.327 eV
+ Orbital    79 (HOMO-5)   Weight:   2.44 %   E_diff:    -5.694 eV
+ Orbital    78 (HOMO-6)   Weight:   1.61 %   E_diff:    -5.958 eV
+ Orbital    77 (HOMO-7)   Weight:   0.71 %   E_diff:    -6.447 eV
+ Orbital    76 (HOMO-8)   Weight:   0.44 %   E_diff:    -6.711 eV
+ Orbital    75 (HOMO-9)   Weight:   0.26 %   E_diff:    -7.004 eV
+ Total weight of above listed orbitals:  99.69 %
+ 
+ ---- Calculate various quantities in conceptual density functional theory ----
+ -3 Set degree of FMO degeneracy, current: Nondegenerate
+ -2 Choose the quantum chemistry program used in option 1, current: Gaussian
+ -1 Toggle calculating electrophilicity index (w_cubic) and electrophilic descri
+ ptor (epsilon) by option 2, current: No
+ 0 Return
+ 1 Generate .wfn files for N, N+1, N-1 electrons states
+ 2 Calculate various quantitative indices
+ 3 Calculate grid data of Fukui function, dual descriptor and related functions
+ 4 Set delta in orbital-weighted (OW) calculation, current: 0.1000 a.u.
+ 5 Print current orbital weights used in orbital-weighted (OW) calculation
+ 6 Calculate condensed OW Fukui function and OW dual descriptor
+ 7 Calculate grid data of OW Fukui function and OW dual descriptor
+ 8 Calculate nucleophilic and electrophilic superdelocalizabilities
+ 9 Calculate grid data of Fukui potential and dual descriptor potential
+ 10 Calculate bond dual descriptor (BDD)
+ Radial points:   30    Angular points:  302   Total:      9060 per center
+ 
+  Atom index       OW f+          OW f-          OW f0          OW DD
+     1(O )        0.06958        0.04834        0.05896        0.02124
+     2(C )        0.08386        0.01742        0.05064        0.06644
+     3(C )        0.04910        0.04914        0.04912       -0.00004
+     4(C )        0.05586        0.02168        0.03877        0.03418
+     5(C )        0.02024        0.04604        0.03314       -0.02579
+     6(C )        0.02908        0.03472        0.03190       -0.00564
+     7(C )        0.00853        0.02840        0.01847       -0.01986
+     8(C )        0.02366        0.04993        0.03679       -0.02627
+     9(O )        0.01491        0.01168        0.01329        0.00323
+    10(C )        0.05406        0.05628        0.05517       -0.00222
+    11(C )        0.04288        0.03259        0.03774        0.01028
+    12(C )        0.03247        0.04531        0.03889       -0.01284
+    13(C )        0.03941        0.04231        0.04086       -0.00290
+    14(C )        0.02605        0.03475        0.03040       -0.00870
+    15(C )        0.04475        0.05408        0.04941       -0.00933
+    16(C )        0.02595        0.03329        0.02962       -0.00734
+    17(C )        0.04454        0.05405        0.04929       -0.00951
+    18(C )        0.02705        0.03527        0.03116       -0.00823
+    19(C )        0.04275        0.04046        0.04160        0.00229
+    20(C )        0.03401        0.04383        0.03892       -0.00982
+    21(C )        0.01852        0.02589        0.02221       -0.00737
+    22(C )        0.02301        0.02471        0.02386       -0.00170
+    23(C )        0.04289        0.03108        0.03698        0.01182
+    24(C )        0.04327        0.05464        0.04896       -0.01137
+    25(C )        0.03869        0.03285        0.03577        0.00584
+    26(H )        0.00864        0.00459        0.00662        0.00405
+    27(H )        0.00654        0.00224        0.00439        0.00430
+    28(H )        0.00379        0.00275        0.00327        0.00105
+    29(H )        0.00078        0.00226        0.00152       -0.00147
+    30(H )        0.00348        0.00456        0.00402       -0.00108
+    31(H )        0.00425        0.00440        0.00432       -0.00015
+    32(H )        0.00435        0.00353        0.00394        0.00082
+    33(H )        0.00538        0.00460        0.00499        0.00078
+    34(H )        0.00310        0.00260        0.00285        0.00050
+    35(H )        0.00533        0.00460        0.00496        0.00073
+    36(H )        0.00475        0.00334        0.00405        0.00141
+    37(H )        0.00355        0.00370        0.00362       -0.00015
+    38(H )        0.00506        0.00474        0.00490        0.00032
+    39(H )        0.00595        0.00345        0.00470        0.00250
+
+ Sum of orbital weighted f+    1.000055
+ Sum of orbital weighted f-    1.000080
+ 
+ ---- Calculate various quantities in conceptual density functional theory ----
+ -3 Set degree of FMO degeneracy, current: Nondegenerate
+ -2 Choose the quantum chemistry program used in option 1, current: Gaussian
+ -1 Toggle calculating electrophilicity index (w_cubic) and electrophilic descri
+ ptor (epsilon) by option 2, current: No
+ 0 Return
+ 1 Generate .wfn files for N, N+1, N-1 electrons states
+ 2 Calculate various quantitative indices
+ 3 Calculate grid data of Fukui function, dual descriptor and related functions
+ 4 Set delta in orbital-weighted (OW) calculation, current: 0.1000 a.u.
+ 5 Print current orbital weights used in orbital-weighted (OW) calculation
+ 6 Calculate condensed OW Fukui function and OW dual descriptor
+ 7 Calculate grid data of OW Fukui function and OW dual descriptor
+ 8 Calculate nucleophilic and electrophilic superdelocalizabilities
+ 9 Calculate grid data of Fukui potential and dual descriptor potential
+ 10 Calculate bond dual descriptor (BDD)
+ 
+ "q": Exit program gracefully          "r": Load a new file
+                    ************ Main function menu ************
+ 0 Show molecular structure and view orbitals
+ 1 Output all properties at a point       2 Topology analysis
+ 3 Output and plot specific property in a line
+ 4 Output and plot specific property in a plane
+ 5 Output and plot specific property within a spatial region (calc. grid data)
+ 6 Check & modify wavefunction
+ 7 Population analysis and calculation of atomic charges
+ 8 Orbital composition analysis           9 Bond order analysis
+ 10 Plot total DOS, PDOS, OPDOS, local DOS, COHP and photoelectron spectrum
+ 11 Plot IR/Raman/UV-Vis/ECD/VCD/ROA/NMR spectrum
+ 12 Quantitative analysis of molecular surface
+ 13 Process grid data (No grid data is presented currently)
+ 14 Adaptive natural density partitioning (AdNDP) analysis
+ 15 Fuzzy atomic space analysis
+ 16 Charge decomposition analysis (CDA) and plot orbital interaction diagram
+ 17 Basin analysis                       18 Electron excitation analysis
+ 19 Orbital localization analysis        20 Visual study of weak interaction
+ 21 Energy decomposition analysis        22 Conceptual DFT (CDFT) analysis
+ 23 ETS-NOCV analysis                    24 (Hyper)polarizability analysis
+ 25 Electron delocalization and aromaticity analyses
+ 26 Structure and geometry related analyses
+ 100 Other functions (Part 1)            200 Other functions (Part 2)
+ 300 Other functions (Part 3)
+

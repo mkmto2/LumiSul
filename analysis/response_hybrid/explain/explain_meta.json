@@ -1,0 +1,15 @@
+{
+  "n_unique_molecules": 125,
+  "n_fast_le_60s": 72,
+  "n_slow_gt_60s": 53,
+  "n_antithetic_pairs": 4,
+  "n_shap_paths_per_molecule": 1000,
+  "ig_steps": 128,
+  "seed": 42,
+  "fixed_qc10_additivity_err": 1.7763568394002505e-15,
+  "nested_qc10_additivity_err": 2.220446049250313e-15,
+  "fixed_full_6154_additivity_err": 2.6645352591003757e-15,
+  "nested_full_6154_additivity_err": 2.6645352591003757e-15,
+  "gnn_ig_completeness_err": 0.0027603507041931152,
+  "gnn_gate_weight": 0.75
+}

@@ -1,0 +1,49 @@
+# Fingerprint Classification: Response Time (<= 60s vs > 60s, Strict 10x5 Nested CV)
+model_type: fingerprint
+task: classification
+
+data:
+  dataset_path: molecular_data/dataset_curated.csv
+  smiles_col: Pre-binding SMILES
+  target_col: Response Time
+  cutoffs: [60.0]
+  grouping: molecule
+
+cv:
+  outer_folds: 10
+  inner_folds: 5
+  seed: 42
+  selection_metric: f1_macro
+
+fingerprint:
+  use_ecfp4: true
+  ecfp4_radius: 2
+  ecfp4_bits: 2048
+  use_tt: true
+  tt_bits: 2048
+  tt_counts: true
+  use_maccs: true
+  models:
+    - lr_l2
+    - lr_l1
+    - lr_elasticnet
+    - svc
+    - knn
+    - dt
+    - rf
+    - gbdt
+    - xgboost
+    - lightgbm
+  n_trials: 40
+  enable_ensembles: true
+  top_n_ensemble: 4
+  device: cuda
+
+output:
+  runs_root: runs
+  run_name: fp-response-cls
+  save_plots: true
+  run_shap: true
+  shap_max_samples: 500
+  ignore_warnings: true
+  log_each_trial: true

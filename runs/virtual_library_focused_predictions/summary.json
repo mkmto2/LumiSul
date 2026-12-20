@@ -1,0 +1,111 @@
+{
+  "library": "runs\\virtual_library_focused\\candidates.csv",
+  "n_candidates": 3026,
+  "post_rule_counts": {
+    "1,2": 1244,
+    "1,4-conj": 1178,
+    "1,n-conj": 552,
+    "ambiguous_beta": 52
+  },
+  "models": {
+    "pre_abs": {
+      "run": "fp-curated-smiles-only-scaffold-20261214-154100",
+      "input": "smiles",
+      "n_predicted": 3026,
+      "oof_mae_nm": 38.94,
+      "oof_r2": 0.5847
+    },
+    "pre_em": {
+      "run": "fp-pre-emission-smiles-only-molecule-20261218-165403",
+      "input": "smiles",
+      "n_predicted": 3026,
+      "oof_mae_nm": 32.1,
+      "oof_r2": 0.6178
+    },
+    "post_abs": {
+      "run": "fp-post-absorption-smiles-only-joint-20261216-144717",
+      "input": "post_smiles",
+      "n_predicted": 2974,
+      "oof_mae_nm": 31.73,
+      "oof_r2": 0.677
+    },
+    "post_em": {
+      "run": "fp-post-emission-smiles-only-joint-20261216-150928",
+      "input": "post_smiles",
+      "n_predicted": 2974,
+      "oof_mae_nm": 32.68,
+      "oof_r2": 0.4274
+    },
+    "resp_original": {
+      "model": "analysis/response_hybrid/models/original_intercept_fp.npz",
+      "higher_score": "predicted faster (<=60 s)"
+    },
+    "resp_shorter": {
+      "model": "analysis/response_hybrid/models/shorter_intercept_fp.npz",
+      "higher_score": "predicted faster (<=60 s)"
+    }
+  },
+  "prediction_stats": {
+    "pre_abs_pred_nm": {
+      "count": 3026.0,
+      "mean": 500.4,
+      "std": 49.38,
+      "min": 377.1,
+      "25%": 460.62,
+      "50%": 496.8,
+      "75%": 536.6,
+      "max": 664.4
+    },
+    "pre_em_pred_nm": {
+      "count": 3026.0,
+      "mean": 641.6,
+      "std": 71.4,
+      "min": 499.3,
+      "25%": 589.1,
+      "50%": 621.8,
+      "75%": 683.8,
+      "max": 963.8
+    },
+    "post_abs_pred_nm": {
+      "count": 2974.0,
+      "mean": 371.28,
+      "std": 45.71,
+      "min": 294.7,
+      "25%": 333.55,
+      "50%": 365.65,
+      "75%": 403.48,
+      "max": 545.0
+    },
+    "post_em_pred_nm": {
+      "count": 2974.0,
+      "mean": 478.57,
+      "std": 23.12,
+      "min": 408.8,
+      "25%": 463.2,
+      "50%": 478.3,
+      "75%": 493.98,
+      "max": 567.5
+    },
+    "abs_shift_pred_nm": {
+      "count": 2974.0,
+      "mean": -129.15,
+      "std": 47.58,
+      "min": -248.2,
+      "25%": -163.2,
+      "50%": -131.0,
+      "75%": -99.43,
+      "max": 67.1
+    },
+    "em_shift_pred_nm": {
+      "count": 2974.0,
+      "mean": -162.95,
+      "std": 63.33,
+      "min": -460.0,
+      "25%": -194.4,
+      "50%": -148.8,
+      "75%": -120.12,
+      "max": -23.2
+    }
+  },
+  "not_applied": "sTD-DFT delta/direct FP runs, D-MPNN runs, emission_dual (needs QC descriptors + Multiwfn graphs), response nested_mix/fixed_mix/gated (need ORCA QC10)"
+}

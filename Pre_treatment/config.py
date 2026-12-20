@@ -4,18 +4,18 @@ Configuration file for molecular processing pipeline
 
 class Config:
     # Input / intermediate files and directories
-    mapping_csv = 'D:/LumiSul/test.csv'  # SMILES mapping file
-    xyz_input_dir = 'D:/data/output/xyz_files'  # XYZ input (Step 2 reads XYZ files)
-    features_input_dir = 'D:/data/output/features'  # Features input (Step 3 reads features)
+    mapping_csv = 'molecular_data/dataset_curated.csv'  # SMILES mapping file
+    xyz_input_dir = 'runs/pretreatment/xyz_files'  # XYZ input (Step 2 reads XYZ files)
+    features_input_dir = 'runs/pretreatment/features'  # Features input (Step 3 reads features)
     
     # Output directories
-    xyz_output_dir = 'D:/data/output/xyz_files'  # XYZ file output
-    features_output_dir = 'D:/data/output/features'  # Feature file output
-    final_output_dir = 'D:/data/output/features_with_cm5'  # Final feature output
+    xyz_output_dir = 'runs/pretreatment/xyz_files'  # XYZ file output
+    features_output_dir = 'runs/pretreatment/features'  # Feature file output
+    final_output_dir = 'runs/pretreatment/features_with_cm5'  # Final feature output
     
     # Model paths
-    cm5_model_path = 'D:/data/output/cm5_mlp_model.pth'
-    scaler_path = 'D:/data/output/feature_scaler.pkl'
+    cm5_model_path = 'runs/pretreatment/cm5_mlp_model.pth'
+    scaler_path = 'runs/pretreatment/feature_scaler.pkl'
     
     # Optimization parameters
     charge = 0

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LumiSul · 亚硫酸盐探针位点核对</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.6 "Microsoft YaHei",sans-serif;color:#142c3b;background:#f1f5f6;margin:0}
+main{width:min(1170px,96%);margin:26px auto}header,nav,.head,.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:14px}h1{font-size:24px;margin:0}a{color:#00796f}small,p,.legend{color:#506777}small{font-size:13px}
+nav{padding:14px 0}select,input,button{font:inherit;color:inherit;padding:6px 10px;border:1px solid #bdcfd2;border-radius:6px;background:white}
+button{cursor:pointer}button:hover{border-color:#00796f}input{width:82px}.content{display:grid;grid-template-columns:1.7fr 1fr;gap:18px}
+section{padding:22px;background:white;border:1px solid #d7e1e5;border-radius:12px;min-width:0}.head{justify-content:space-between;font-size:18px;font-weight:bold}
+#tag{color:#00796f;font-size:14px}svg{width:100%;height:auto;display:block}i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px}
+.legend{justify-content:center;font-size:13px}#badges{margin:12px 0;font-variant-numeric:tabular-nums}.line{display:flex;justify-content:space-between;border-bottom:1px solid #edf1f2;padding:7px 0;font-variant-numeric:tabular-nums}
+#summary{background:#eef7f6;color:#185d56;padding:12px;border-radius:5px;margin-bottom:9px}#warn{color:#994519}p{font-size:14px;margin:12px 0}#counter{margin-left:auto}
+@media(max-width:820px){.content{grid-template-columns:1fr}section{padding:14px}main{margin:12px auto}}
+</style>
+<main>
+<header><h1>亚硫酸盐探针 · 反应位点核对</h1><div><a href="site_response.png">关联图</a>　<a href="response_site_features.csv">逐条数据</a></div></header>
+<small>按原表 data_row 查看。反应前结构中的编号从 1 开始。重复分子的不同文献记录分开展示，统计时每个分子只计一次。</small>
+<nav><select id="filter"><option value="all">所有记录</option><option value="main">主分析记录</option><option value="miss">加成碳未排第一</option><option value="out">加成碳未进前三</option><option value="review">需复核的产物或多位点</option><option value="noqc">没有可用波函数</option></select>
+<button id="prev">上一条</button><button id="next">下一条</button><label>跳至行 <input type="number" min="1" id="go" value="1"></label>
+<button id="jump">查看</button><span id="counter"></span></nav>
+<div class="content"><section><div class="head"><span id="title"></span><span id="tag"></span></div><div id="mol"></div>
+<div class="legend"><span><i style="background:#75dbbd"></i>两者一致</span><span><i style="background:#fcb573"></i>由产物定位</span><span><i style="background:#99c7fa"></i>反应前加权 f⁺ 最高</span></div>
+<p id="badges"></p><p id="warn"></p><small id="source"></small></section>
+<section><div id="summary"></div><b>由产物定位的单个加成碳</b><div id="values"></div>
+<p>排名范围为反应前分子全部 sp² 碳。值相同取并列中的末位。排名表示与产物结构标注的一致性，响应时间取自原表。</p></section></div>
+</main><script>
+const all=/*CARDS*/;
+const el=id=>document.getElementById(id), txt=(id,val)=>el(id).textContent=val;
+const labels=['加权 f⁺','加权 f⁻','加权双描述符','局部亲电指数 (eV)','ADCH 电荷 (e)','CM5 电荷 (e)','LUMO 贡献比例','Mayer 总价','C=C 键级'];
+const statuses={ok:'',skeleton_or_motif_mismatch:'未能在移除新增 SO₃ 后恢复反应物骨架。',multiple_added_groups:'记录中有两个加成位点，未选择单一控速位点。',unsaturated_product_site:'产物中与 S 相连的碳仍为不饱和碳，请复核原文。'};
+let group=all, index=0;
+function render(){
+const r=group[index]; txt('counter',(index+1)+' / '+group.length);el('go').value=r.i;
+txt('title','行 '+r.i+'　·　'+r.t+' 秒');txt('tag',r.primary?'纳入主分析':'主分析外');el('mol').innerHTML=r.svg;
+txt('badges','产物定位碳编号　'+r.sites+'　｜　最高分碳编号　'+r.best);
+txt('source','波函数　'+r.file+'　·　'+r.qc);
+txt('warn',(statuses[r.status]||'')+(r.n===null?'该行缺少通过核验的波函数。':(!r.primary && r.status==='ok'?'该行的计算条件或原子对齐方式与主分析不一致。':'')));
+txt('summary',r.rank?'加成碳的加权 f⁺ 在 '+r.n+' 个候选碳中排第 '+r.rank+' 位':'没有可比较的单一位点');
+el('values').innerHTML=labels.map((l,i)=>'<div class="line"><span>'+l+'</span><b>'+(r.vals[i]===null?'—':r.vals[i].toFixed(5))+'</b></div>').join('');
+}
+el('filter').onchange=()=>{let v=el('filter').value;group=all.filter(r=>({all:true,main:r.primary,miss:r.rank>1,out:r.rank>3,review:r.status!=='ok',noqc:r.n===null})[v]);index=0;render()};
+function move(n){index=(index+n+group.length)%group.length;render()}
+el('prev').onclick=()=>move(-1);el('next').onclick=()=>move(1);
+function jump(){let i=all.findIndex(r=>r.i===Number(el('go').value));if(i<0)return;el('filter').value='all';group=all;index=i;render()}
+el('go').max=all.length;el('go').onkeydown=e=>{if(e.key==='Enter')jump()};el('jump').onclick=jump;
+render();</script></html>

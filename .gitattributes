@@ -1,0 +1,12 @@
+# Byte-preserved inputs used by saved model and provenance hashes.
+analysis/dmpnn_E_review/dataset_emission_type_cls.csv -text
+molecular_data/dataset_curated.csv -text
+molecular_data/dataset.csv binary
+*.pt binary
+*.joblib binary
+*.npz binary
+*.png binary
+
+# Preserve the submitted mixed-encoding source and its historical summary.
+runs/external_supplemented_predictions/archive/*.csv -text
+runs/external_supplemented_predictions/archive/*.json -text

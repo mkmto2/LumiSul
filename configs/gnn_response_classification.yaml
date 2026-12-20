@@ -1,0 +1,48 @@
+# 3D Molecular GNN Classification: Response Time (<= 60s vs > 60s, Strict 10x5 Nested CV)
+model_type: gnn
+task: classification
+
+data:
+  dataset_path: molecular_data/dataset_curated.csv
+  smiles_col: Pre-binding SMILES
+  target_col: Response Time
+  graph_dir: molecular_data/new_multiwfn_E_curated
+  cutoffs: [60.0]
+  grouping: molecule
+
+cv:
+  outer_folds: 10
+  inner_folds: 5
+  seed: 42
+  selection_metric: f1_macro
+
+gnn:
+  geometry_mode: invariant
+  use_radius_edges: false
+  radius_cutoff: 4.5
+  num_rbf: 16
+  scaler_type: robust
+  backbones:
+    - gine
+    - gatv2
+    - transformer
+    - mpnn
+    - gps
+  n_trials: 30
+  max_epochs: 150
+  min_epochs: 10
+  inner_patience: 25
+  grad_clip: 1.0
+  loss_type: cross_entropy
+  label_smoothing: 0.05
+  use_class_weights: false
+  refit_seeds: 1
+  device: cuda
+  prestage_to_gpu: true
+
+output:
+  runs_root: runs
+  run_name: gnn-response-cls
+  save_plots: true
+  ignore_warnings: true
+  log_each_trial: true

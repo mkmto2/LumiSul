@@ -1,0 +1,42 @@
+# D-MPNN with local electronic features and HOMO/LUMO pooling.
+model_type: gnn
+task: classification
+data:
+  dataset_path: molecular_data/dataset_multiwfn_E_curated.csv
+  smiles_col: Pre-binding SMILES
+  target_col: Response Time
+  cutoffs: [60.0]
+  graph_dir: molecular_data/new_multiwfn_E_curated
+  grouping: molecule
+  auto_include_qc_cols: false
+cv:
+  outer_folds: 10
+  inner_folds: 5
+  seed: 42
+  selection_metric: f1_macro
+gnn:
+  backbones: [dmpnn]
+  use_local_electronic_features: true
+  use_orbital_pooling: true
+  use_2d_fusion: false
+  use_2d_maccs: false
+  use_3d_geometry_features: false
+  use_spatial_attn_bias: false
+  use_virtual_node: false
+  scaler_type: standard
+  target_scaler_type: standard
+  n_trials: 3
+  enable_pruning: false
+  max_epochs: 30
+  min_epochs: 5
+  inner_patience: 12
+  lr_scheduler: cosine
+  refit_strategy: fixed_epochs
+  refit_seeds: 3
+  loss_type: cross_entropy
+  device: cpu
+  prestage_to_gpu: false
+output:
+  run_name: dmpnn-response-cls
+  save_plots: true
+  log_each_trial: true
